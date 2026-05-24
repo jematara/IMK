@@ -1,0 +1,371 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+    "wdth" 100;
+}
+
+body {
+    background: #9DBBAE;
+    min-height: 100vh;
+    
+    /* Mengunci seluruh konten tepat di tengah layar browser */
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    
+    /* Ubah ke auto/initial agar halaman WORK yang panjang bisa di-scroll ke bawah */
+    overflow-y: auto; 
+    padding: 40px 0; /* Memberi jarak aman atas bawah saat di-scroll */
+}
+
+/* CONTAINER */
+
+.folder-container{
+
+    width:900px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:flex-start;
+}
+
+/* CONTAINER UTAMA (Representasi Mockup HP) */
+.portfolio-wrapper {
+    /* Menentukan lebar maksimal kotak agar konsisten di setiap halaman */
+    width: 100%;
+    max-width: 450px; /* Ukuran lebar standar tiruan layar HP di Figma Anda */
+    
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 0 auto; /* Menjamin posisi horizontal berada di tengah */
+}
+
+/* TABS CONTAINER */
+.folder-tabs {
+    justify-content: center; /* Membuat deretan tombol tab berada di tengah-tengah kotak */
+    gap: 4px; /* Memperkecil jarak antar tab agar muat di layar HP */
+    width: 100%;
+    display:flex;
+    align-items:flex-end;
+    position:relative;
+    z-index:3;
+    margin-bottom: -1px; /* Menarik tab ke bawah untuk mengunci celah garis halus */
+}
+
+/* TOMBOL TAB TIDAK AKTIF (Dibuat Lebih Rendah) */
+.tab{
+    width: 100px;
+    height: 40px; /* Diturunkan dari 45px ke 40px agar lebih rendah dari tab aktif */
+    background:#cfc291;
+    border-radius: 14px 14px 0 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    color:black;
+    font-size: 13px;
+    font-weight:600;
+    transition: background 0.3s ease; /* Hanya transisi warna latar belakang, bukan posisi */
+}
+
+/* TAB AKTIF */
+.tab.active {
+    background: #E2DBBE;
+    height: 52px; /* Lebih tinggi sedikit dari tab biasa */
+    border-radius: 16px 16px 0 0;
+    z-index: 4;
+}
+
+/* HOVER EFFECT (DIPERBAIKI: JANGAN ADA GAP) */
+.tab:hover:not(.active){
+    /* Menghapus 'transform: translateY(-5px)' agar tab TIDAK TERANGKAT ke atas */
+    background: #cfc291; /* Hanya berikan perubahan warna yang menandakan tombol interaktif */
+}
+
+/* KOTAK KONTEN UTAMA */
+.folder-content {
+    width: 100%;
+    min-height: 550px; /* Tinggi minimal konstan */
+    background: #E2DBBE;
+    padding: 30px; /* Memperkecil padding dalam agar teks lebih luas */
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 15px rgba(0,0,0,.3);
+    
+    /* Mengembalikan lekukan membulat penuh di semua sudut agar konsisten di tengah */
+    border-radius: 28px; 
+}
+
+/* ANIMATION */
+
+@keyframes folderOpen{
+
+    from{
+        opacity:0;
+        transform:
+        translateX(200px)
+        rotateY(-15deg)
+        scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateX(0)
+        rotateY(0)
+        scale(1);
+    }
+}
+
+/* TEXT */
+
+/* TEXT UTAMA */
+h1 {
+    /* Diubah dari 70px menjadi 24px agar seimbang dengan ukuran judul sub-bagian di WORK */
+    font-size: 24px; 
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2e8b3d; /* Warna hijau judul */
+    margin-bottom: 20px;
+}
+
+p {
+    /* Diubah dari 28px menjadi 16px-18px agar sama persis dengan teks deskripsi di bagian WORK */
+    font-size: 18px; 
+    line-height: 1.5;
+    max-width: 700px;
+    color: #180106;
+}
+
+/* SLIDER CONTAINER (Bentuk Persegi Panjang) */
+.slider-container {
+    width: 100%;             /* Lebarnya otomatis pas mengikuti container teks */
+    height: 200px;           /* Tinggi ideal persegi panjang untuk layar hp/mockup */
+    border-radius: 16px;     /* Sudut membulat estetik menyerupai elemen lain */
+    overflow: hidden;        /* Menyembunyikan gambar lain yang sedang mengantre */
+    margin-bottom: 25px;     /* Jarak ke tulisan "Hi! Welcome" */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+}
+
+/* TRACK JALUR SLIDER */
+.slider-track {
+    display: flex;
+    width: 500%;             /* Total lebar 5 gambar (4 gambar asli + 1 duplikat) */
+    height: 100%;
+    animation: slideAnimation 16s infinite ease-in-out; /* Jalur animasi otomatis */
+}
+
+/* SETIAP ITEM GAMBAR DI DALAM SLIDER */
+.slide {
+    width: 20%;              /* Setiap gambar mengambil tepat 1/5 bagian container */
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* Gambar terpotong rapi memenuhi bentuk persegi panjang tanpa gepeng */
+    object-position: center;  /* Fokus gambar berada di tengah */
+}
+
+/* ANIMASI GESER OTOMATIS (Murni CSS) */
+/* Menggunakan jeda diam (pause) beberapa detik sebelum bergeser ke gambar selanjutnya */
+@keyframes slideAnimation {
+    0%, 20% {
+        transform: translateX(0);
+    }
+    25%, 45% {
+        transform: translateX(-20%);
+    }
+    50%, 70% {
+        transform: translateX(-40%);
+    }
+    75%, 95% {
+        transform: translateX(-60%);
+    }
+    100% {
+        transform: translateX(-80%); /* Kembali ke awal dengan mulus lewat duplikat */
+    }
+}
+
+/* CONTAINER UTAMA WORK */
+.work-container {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    width: 100%;
+}
+
+/* KOTAK ALERT ATAS */
+.work-alert {
+    background: rgba(216, 191, 140, 0.4); /* Warna krem sedikit lebih gelap bermotif border tipis */
+    border: 2px dashed #bba374;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+}
+.work-alert p {
+    font-size: 18px !important; /* Ukuran tulisan disesuaikan agar pas di kotak */
+    line-height: 1.4;
+    color: #43321b;
+}
+.work-alert a {
+    color: #b07e2a;
+    font-weight: bold;
+}
+
+.home-link a {
+    color: #b07e2a;
+    font-weight: bold;
+}
+
+/* JUDUL SUB-BAGIAN */
+.work-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #38250e;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* PENGELOMPOKAN BADGE / KELAS KEAHLIAN */
+.badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.badge {
+    background: #fffbef;
+    border: 1.5px solid #d3c4a3;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2b1d0c;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* GRID GALERI FOTO */
+.illustration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Membagi jadi 2 kolom ke samping */
+    gap: 20px;
+    margin-bottom: 15px;
+}
+.art-card {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Membuat kotak foto persegi presisi otomatis */
+    background: #e0d1b1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.art-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar memenuhi kotak tanpa merubah rasio asli */
+    transition: transform 0.3s ease;
+}
+.art-card:hover img {
+    transform: scale(1.05); /* Efek zoom sedikit saat kursor diarahkan ke gambar */
+}
+
+/* LINK DI BAWAH GALERI */
+.see-more {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #5c4322;
+    font-size: 16px;
+    font-weight: 600;
+}
+.see-more span {
+    color: #b07e2a;
+    text-decoration: underline;
+}
+
+/* CONTAINER UTAMA CONTACT */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Mengunci seluruh konten di tengah secara horizontal */
+    justify-content: center; /* Mengunci konten di tengah secara vertikal */
+    text-align: center;
+    gap: 25px;              /* Jarak antar elemen ke bawah */
+    width: 100%;
+    min-height: 450px;      /* Menjaga tinggi konten tetap seimbang */
+}
+
+/* KOTAK ILUSTRASI */
+.contact-illustration {
+    width: 180px;           /* Sesuaikan ukuran proporsional gambar */
+    height: auto;
+}
+
+.contact-illustration img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* INFORMASI TEKS EMAIL */
+.contact-info p {
+    font-size: 18px !important;
+    line-height: 1.4;
+    color: #180106;
+    margin-bottom: 8px;
+}
+
+/* Sorotan Warna Link Email */
+.email-highlight {
+    color: #b07e2a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.email-highlight:hover {
+    text-decoration: underline;
+}
+
+/* Teks Petunjuk Kecil */
+.contact-info .sub-text {
+    font-size: 15px !important;
+    color: #5c4322;
+    max-width: 300px;       /* Memaksa teks memotong ke bawah seperti mockup */
+    margin: 0 auto;
+}
+
+/* TOMBOL UTAMA (SEND ME AN EMAIL!) */
+.btn-email {
+    display: inline-block;
+    background: #fffbef;     /* Warna putih gading/krem terang */
+    color: #5c4322;          /* Warna teks cokelat tua */
+    border: 1.5px solid #d3c4a3;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+/* Efek Tombol Saat Didekati Kursor */
+.btn-email:hover {
+    background: #e0d1b1;     /* Berubah sedikit gelap saat di-hover */
+    transform: translateY(-2px); /* Efek mengangkat tipis khusus tombol */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-email:active {
+    transform: translateY(0);
+}

@@ -1,0 +1,132 @@
+/* Pengaturan Dasar & Font */
+/* .about-page-wrapper {
+  font-family: 'Quicksand', sans-serif;
+  background-color: #2A1B18;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+} */
+
+* {
+  font-family: "Fredoka", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 384px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Kartu Konten Utama dengan Gaya Neo-brutalism */
+.main-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Foto Profil */
+.profile-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid #2A1B18;
+  overflow: hidden;
+  background-color: #4E767E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tipografi Konten */
+.profile-name {
+  font-family: "Fredoka", sans-serif;
+  font-optical-sizing: auto;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.description-text {
+  font-family: "Fredoka", sans-serif;
+  font-optical-sizing: auto;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+/* TEXT UTAMA */
+h1 {
+    /* Diubah dari 70px menjadi 24px agar seimbang dengan ukuran judul sub-bagian di WORK */
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 24px; 
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2e8b3d; /* Warna hijau judul */
+    margin-bottom: 20px;
+}
+
+p {
+    /* Diubah dari 28px menjadi 16px-18px agar sama persis dengan teks deskripsi di bagian WORK */
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 18px; 
+    line-height: 1.5;
+    max-width: 700px;
+    color: #180106;
+}
+
+.description-text p {
+  margin-bottom: 16px;
+}
+
+.description-text ul {
+  list-style-type: disc;
+  padding-left: 16px;
+  margin-bottom: 16px;
+}
+
+.description-text ul li {
+  margin-bottom: 4px;
+}
+
+/* Link Sosial Media */
+.social-links {
+  list-style-type: disc;
+  padding-left: 16px;
+  font-weight: 600;
+}
+
+.social-links a {
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    color: #b07e2a;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
